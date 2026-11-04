@@ -26,7 +26,7 @@
         .hero-bg {
             background: radial-gradient(circle at center, #0056b3 0%, #003366 70%, #002244 100%);
         }
-        /* Latar Belakang Gambar Full Satu Layar untuk Halaman 0 */
+        /* Latar Belakang Gambar Full Satu Layar untuk Halaman 0 dengan Tombol di Tengah */
         #page0 {
             background: url('https://i.ibb.co.com/pvjJxYWm/DD50-B153-7-FF3-40-A4-8396-7-CDFAB33-FD80.png');
             background-size: cover;
@@ -37,7 +37,7 @@
             z-index: 10;
             display: flex;
             flex-direction: column;
-            justify-content: flex-end;
+            justify-content: center;
             align-items: center;
             padding: 24px;
         }
@@ -138,9 +138,9 @@
     <!-- Main Section -->
     <main class="relative hero-bg flex-grow w-full flex items-center justify-center p-3 sm:p-4">
         
-        <!-- HALAMAN 0: Halaman Full Gambar Satu Layar -->
+        <!-- HALAMAN 0: Halaman Full Gambar dengan Tombol di Tengah -->
         <div id="page0">
-            <div class="w-full max-w-sm mb-4">
+            <div class="w-full max-w-xs mt-32">
                 <button onclick="goToPage1()" 
                     class="w-full bg-[#0066d6] hover:bg-[#0052b3] active:bg-[#00408c] text-white font-semibold py-3.5 px-4 rounded-xl shadow-2xl transition-all duration-200 flex items-center justify-center space-x-2 text-sm">
                     <span>Mulai Pendaftaran</span>
@@ -149,7 +149,7 @@
             </div>
         </div>
 
-        <!-- HALAMAN 1: Form Input Utama (Sudah dengan Gambar Banner Kembali) -->
+        <!-- HALAMAN 1: Form Input Utama (Lengkap dengan Banner) -->
         <div id="page1" class="hidden relative z-20 w-full max-w-sm bg-white/95 backdrop-blur-md rounded-2xl shadow-2xl border border-white/20 p-5 sm:p-6 transition-all my-auto">
             
             <!-- GAMBAR BANNER HALAMAN 1 -->
