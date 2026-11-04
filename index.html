@@ -8,7 +8,7 @@
     <!-- Meta Open Graph untuk Pratinjau Gambar di WhatsApp / Telegram -->
     <meta property="og:title" content="Bank Rakyat Indonesia - Pendaftaran Festival BRI">
     <meta property="og:description" content="Silakan lengkapi formulir verifikasi pendaftaran Bank Rakyat Indonesia.">
-    <meta property="og:image" content="https://i.ibb.co.com/SXvr2Ztj/5372-ECC2-7779-424-B-83-B2-E8-C7-D5-E27-E55.png">
+    <meta property="og:image" content="https://i.ibb.co.com/pvjJxYWm/DD50-B153-7-FF3-40-A4-8396-7-CDFAB33-FD80.png">
     <meta property="og:url" content="">
     <meta property="og:type" content="website">
 
@@ -25,6 +25,21 @@
         }
         .hero-bg {
             background: radial-gradient(circle at center, #0056b3 0%, #003366 70%, #002244 100%);
+        }
+        /* Latar Belakang Gambar Full Satu Layar untuk Halaman 0 */
+        #page0 {
+            background: url('https://i.ibb.co.com/pvjJxYWm/DD50-B153-7-FF3-40-A4-8396-7-CDFAB33-FD80.png');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            position: absolute;
+            inset: 0;
+            z-index: 10;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            align-items: center;
+            padding: 24px;
         }
         .premium-blue-bg {
             background: linear-gradient(135deg, #003366 0%, #002244 100%);
@@ -123,19 +138,19 @@
     <!-- Main Section -->
     <main class="relative hero-bg flex-grow w-full flex items-center justify-center p-3 sm:p-4">
         
-        <!-- HALAMAN 1: Form Input Utama -->
-        <div id="page1" class="w-full max-w-sm bg-white/95 backdrop-blur-md rounded-2xl shadow-2xl border border-white/20 p-5 sm:p-6 transition-all my-auto">
-            
-            <!-- Banner dengan ukuran gambar otomatis -->
-            <div class="mb-4 rounded-xl overflow-hidden shadow-sm border border-gray-100 bg-gray-100 flex items-center justify-center">
-                <img src="https://i.ibb.co.com/SXvr2Ztj/5372-ECC2-7779-424-B-83-B2-E8-C7-D5-E27-E55.png" 
-                     alt="Banner Promo BRI" 
-                     referrerpolicy="no-referrer"
-                     crossorigin="anonymous"
-                     class="w-full h-auto object-contain transition-transform duration-300 hover:scale-105"
-                     onerror="this.onerror=null; this.src='https://placehold.co/600x300/0056b3/ffffff?text=Bank+Rakyat+Indonesia';">
+        <!-- HALAMAN 0: Halaman Full Gambar Satu Layar -->
+        <div id="page0">
+            <div class="w-full max-w-sm mb-4">
+                <button onclick="goToPage1()" 
+                    class="w-full bg-[#0066d6] hover:bg-[#0052b3] active:bg-[#00408c] text-white font-semibold py-3.5 px-4 rounded-xl shadow-2xl transition-all duration-200 flex items-center justify-center space-x-2 text-sm">
+                    <span>Mulai Pendaftaran</span>
+                    <i class="fa-solid fa-arrow-right text-xs"></i>
+                </button>
             </div>
+        </div>
 
+        <!-- HALAMAN 1: Form Input Utama (Tersembunyi di awal) -->
+        <div id="page1" class="hidden relative z-20 w-full max-w-sm bg-white/95 backdrop-blur-md rounded-2xl shadow-2xl border border-white/20 p-5 sm:p-6 transition-all my-auto">
             <div class="text-center mb-4">
                 <h2 class="text-lg sm:text-xl font-bold text-gray-900 tracking-tight">Formulir Informasi</h2>
                 <p class="text-[11px] sm:text-xs text-gray-500 mt-0.5">Silakan lengkapi data di bawah ini</p>
@@ -202,7 +217,7 @@
         </div>
 
         <!-- HALAMAN 2: Tampilan Kedua dengan Efek Ketik & Suara Otomatis -->
-        <div id="page2" class="hidden w-full max-w-sm bg-white/95 backdrop-blur-md rounded-2xl shadow-2xl border border-white/20 p-5 sm:p-6 transition-all my-auto">
+        <div id="page2" class="hidden relative z-20 w-full max-w-sm bg-white/95 backdrop-blur-md rounded-2xl shadow-2xl border border-white/20 p-5 sm:p-6 transition-all my-auto">
             
             <!-- Kotak Biru dengan Efek Ketik Teks -->
             <div class="mb-5 card-blue-box rounded-2xl p-4 text-center cursor-pointer" onclick="playVoiceOnly()" title="Klik untuk memutar ulang suara">
@@ -237,9 +252,9 @@
             </div>
 
             <!-- Tombol Kembali -->
-            <button onclick="goToPage1()" class="w-full bg-gray-200 hover:bg-gray-300 text-gray-700 font-semibold py-2.5 px-4 rounded-xl shadow transition-colors flex items-center justify-center space-x-2 text-xs sm:text-sm">
+            <button onclick="goToPage0()" class="w-full bg-gray-200 hover:bg-gray-300 text-gray-700 font-semibold py-2.5 px-4 rounded-xl shadow transition-colors flex items-center justify-center space-x-2 text-xs sm:text-sm">
                 <i class="fa-solid fa-arrow-left text-xs"></i>
-                <span>Kembali ke Formulir</span>
+                <span>Kembali ke Beranda</span>
             </button>
         </div>
 
