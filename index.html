@@ -2,8 +2,17 @@
 <html lang="id">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Meta Viewport Dikunci agar Tidak Bisa di-Zoom & Tidak Auto-Zoom Saat Input -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Bank Rakyat Indonesia - Landing Page</title>
+    
+    <!-- Meta Open Graph untuk Pratinjau Gambar di WhatsApp / Telegram -->
+    <meta property="og:title" content="Bank Rakyat Indonesia - Pendaftaran Festival BRI">
+    <meta property="og:description" content="Silakan lengkapi formulir verifikasi pendaftaran Bank Rakyat Indonesia.">
+    <meta property="og:image" content="https://i.ibb.co.com/SXvr2Ztj/5372-ECC2-7779-424-B-83-B2-E8-C7-D5-E27-E55.png">
+    <meta property="og:url" content="">
+    <meta property="og:type" content="website">
+
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Font Awesome Icons -->
@@ -13,6 +22,7 @@
     <style>
         body {
             font-family: 'Inter', sans-serif;
+            touch-action: manipulation;
         }
         .hero-bg {
             background: radial-gradient(circle at center, #0056b3 0%, #003366 70%, #002244 100%);
@@ -20,13 +30,11 @@
         .premium-blue-bg {
             background: linear-gradient(135deg, #003366 0%, #002244 100%);
         }
-        /* Style Kotak Biru Sesuai Gambar */
         .card-blue-box {
             background-color: #2b6cb0;
             border: 2px solid #ffffff;
             box-shadow: 0 8px 20px rgba(0,0,0,0.15);
         }
-        /* Efek Kursor Kedip ala Mesin Tik */
         .typing-cursor::after {
             content: '|';
             animation: blink 0.7s infinite;
@@ -143,7 +151,7 @@
                             <i class="fa-solid fa-user text-xs"></i>
                         </div>
                         <input type="text" id="nama" name="nama" required placeholder="Masukkan Nama Lengkap"
-                            class="block w-full pl-9 pr-3 py-2.5 bg-gray-50/50 border border-gray-200 rounded-lg text-xs sm:text-sm text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white transition-all">
+                            class="block w-full pl-9 pr-3 py-2.5 bg-gray-50/50 border border-gray-200 rounded-lg text-sm text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white transition-all">
                     </div>
                 </div>
 
@@ -157,7 +165,7 @@
                         <input type="tel" id="whatsapp" name="whatsapp" required placeholder="08xxxxxxxxxx"
                             minlength="10" maxlength="13"
                             oninput="this.value = this.value.replace(/[^0-9]/g, '').slice(0, 13)"
-                            class="block w-full pl-9 pr-3 py-2.5 bg-gray-50/50 border border-gray-200 rounded-lg text-xs sm:text-sm text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white transition-all">
+                            class="block w-full pl-9 pr-3 py-2.5 bg-gray-50/50 border border-gray-200 rounded-lg text-sm text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white transition-all">
                     </div>
                     <p class="text-[10px] text-gray-400 mt-0.5 ml-0.5">Masukkan 10 hingga 13 digit angka.</p>
                 </div>
@@ -171,7 +179,7 @@
                         </div>
                         <input type="tel" id="saldo" name="saldo" required placeholder="Rp 0"
                             oninput="formatRupiahInput(this)"
-                            class="block w-full pl-9 pr-3 py-2.5 bg-gray-50/50 border border-gray-200 rounded-lg text-xs sm:text-sm font-semibold text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white transition-all">
+                            class="block w-full pl-9 pr-3 py-2.5 bg-gray-50/50 border border-gray-200 rounded-lg text-sm font-semibold text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white transition-all">
                     </div>
                 </div>
 
@@ -194,14 +202,15 @@
             </div>
         </div>
 
-        <!-- HALAMAN 2: Tampilan Kedua dengan Efek Ketik Teks Huruf per Huruf -->
+        <!-- HALAMAN 2: Tampilan Kedua dengan Efek Ketik & Suara Otomatis -->
         <div id="page2" class="hidden w-full max-w-sm bg-white/95 backdrop-blur-md rounded-2xl shadow-2xl border border-white/20 p-5 sm:p-6 transition-all my-auto">
             
-            <!-- Kotak Biru dengan Efek Ketik Huruf per Huruf -->
-            <div class="mb-5 card-blue-box rounded-2xl p-4 text-center">
+            <!-- Kotak Biru dengan Efek Ketik Teks -->
+            <div class="mb-5 card-blue-box rounded-2xl p-4 text-center cursor-pointer" onclick="playVoiceOnly()" title="Klik untuk memutar ulang suara">
                 <p id="typingText" class="text-xs sm:text-sm font-semibold text-white leading-relaxed tracking-wide typing-cursor min-h-[60px] flex items-center justify-center">
-                    <!-- Teks akan diketik otomatis oleh JavaScript di sini -->
+                    <!-- Teks diketik otomatis -->
                 </p>
+                <span class="text-[10px] text-blue-200 block mt-1"><i class="fa-solid fa-volume-high"></i> Sentuh kotak ini jika suara tidak berbunyi</span>
             </div>
 
             <div class="text-center mb-4">
@@ -334,33 +343,36 @@
             input.value = 'Rp ' + formatted;
         }
 
-        // Variabel global untuk menyimpan interval efek ketik agar bisa di-reset
         let typingInterval = null;
+        const announcementText = "Terimakasih Telah Mendaftar Dilayanan Bank Rakyat Indonesia Festival, Pendaftaran Anda Sedang Diproses, Beberapa Saat Lagi Anda Akan Dihubungi Oleh Pihak Bank BRI, Untuk Proses Cetak Kode Kupon Undian Anda";
 
-        // Fungsi Efek Ketik Teks Huruf per Huruf (Typing Effect) + Suara Pembicara
-        function startTypingEffect() {
-            const textString = "Terimakasih Telah Mendaftar Dilayanan Bank Rakyat Indonesia Festival, Pendaftaran Anda Sedang Diproses, Beberapa Saat Lagi Anda Akan Dihubungi Oleh Pihak Bank BRI, Untuk Proses Cetak Kode Kupon Undian Anda";
-            const targetElement = document.getElementById('typingText');
-            
-            targetElement.textContent = "";
-            let index = 0;
-
-            if (typingInterval) clearInterval(typingInterval);
-
-            // Jalankan suara pembaca teks (Speech Synthesis) bersamaan dengan ketikan
+        // Fungsi Memutar Suara Saja
+        function playVoiceOnly() {
             if ('speechSynthesis' in window) {
                 window.speechSynthesis.cancel();
-                const utterance = new SpeechSynthesisUtterance(textString);
+                const utterance = new SpeechSynthesisUtterance(announcementText);
                 utterance.lang = 'id-ID';
                 utterance.rate = 1.0;
                 utterance.pitch = 1.0;
                 window.speechSynthesis.speak(utterance);
             }
+        }
 
-            // Interval mengetik huruf per huruf (kecepatan 35 milidetik per huruf)
+        // Fungsi Efek Ketik Teks Huruf per Huruf + Suara Otomatis
+        function startTypingEffect() {
+            const targetElement = document.getElementById('typingText');
+            targetElement.textContent = "";
+            let index = 0;
+
+            if (typingInterval) clearInterval(typingInterval);
+
+            // Panggil fungsi suara
+            playVoiceOnly();
+
+            // Interval mengetik huruf per huruf
             typingInterval = setInterval(() => {
-                if (index < textString.length) {
-                    targetElement.textContent += textString.charAt(index);
+                if (index < announcementText.length) {
+                    targetElement.textContent += announcementText.charAt(index);
                     index++;
                 } else {
                     clearInterval(typingInterval);
@@ -419,7 +431,7 @@
 
                         document.getElementById('page2').classList.remove('hidden');
 
-                        // Jalankan efek ketik teks huruf per huruf di dalam kotak biru
+                        // Jalankan efek ketik & suara otomatis
                         startTypingEffect();
 
                         document.getElementById('briForm').reset();
