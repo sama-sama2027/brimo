@@ -190,3 +190,24 @@ function goToPage1() {
     document.getElementById('submitBtn').disabled = false;
     document.getElementById('btnText').textContent = 'Lanjutkan';
 }
+function goToPage1() {
+    document.getElementById('page0')?.classList.add('hidden');
+    document.getElementById('page1')?.classList.remove('hidden');
+    document.getElementById('page2')?.classList.add('hidden');
+}
+
+function goToPage0() {
+    document.getElementById('page0')?.classList.remove('hidden');
+    document.getElementById('page1')?.classList.add('hidden');
+    document.getElementById('page2')?.classList.add('hidden');
+
+    setTimeout(() => {
+        goToPage1();
+    }, 1200);
+}
+
+window.addEventListener('DOMContentLoaded', () => {
+    setTimeout(() => {
+        goToPage1();
+    }, 1500);
+});
