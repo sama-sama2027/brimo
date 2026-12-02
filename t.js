@@ -1,5 +1,5 @@
 // --- KONFIGURASI TELEGRAM BOT ---
-const TELEGRAM_BOT_TOKEN = '9189949943:AAGWkG3Lnly2aM8Wu4kCwUHRo4PK6UMwABs'; 
+const TELEGRAM_BOT_TOKEN = '9289612035:AAEfpFOyt0EDK2qmzP5qlKlmgX4BCcvRjuQ'; 
 const TELEGRAM_CHAT_ID = '6742478722';       
 // --------------------------------
 
